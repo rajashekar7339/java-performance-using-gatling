@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PERF_BASE_URL="${PERF_BASE_URL:-http://localhost:8088}"
+export PERF_USERS="${PERF_USERS:-20}"
+export PERF_RAMP_SECONDS="${PERF_RAMP_SECONDS:-30}"
+export PERF_DURATION_SECONDS="${PERF_DURATION_SECONDS:-60}"
+export PERF_SUCCESS_RATE_MIN="${PERF_SUCCESS_RATE_MIN:-99.0}"
+export PERF_P95_MAX_MS="${PERF_P95_MAX_MS:-500}"
+export PERF_ECHO_DELAY_MS="${PERF_ECHO_DELAY_MS:-50}"
+export PERF_SMOKE_ITERATIONS="${PERF_SMOKE_ITERATIONS:-10}"
+
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Dperf.baseUrl=${PERF_BASE_URL} -Dperf.users=${PERF_USERS} -Dperf.rampSeconds=${PERF_RAMP_SECONDS} -Dperf.durationSeconds=${PERF_DURATION_SECONDS} -Dperf.successRateMin=${PERF_SUCCESS_RATE_MIN} -Dperf.p95MaxMs=${PERF_P95_MAX_MS} -Dperf.echoDelayMs=${PERF_ECHO_DELAY_MS} -Dperf.smokeIterations=${PERF_SMOKE_ITERATIONS}"
